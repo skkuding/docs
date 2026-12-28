@@ -1,10 +1,11 @@
 ---
 title: 'ADR 0012: Serve the Admin API with GraphQL and the Client API with REST'
 description: 'Serve the API for the admin interface with Apollo-based, code-first GraphQL, and keep the API for general users on REST.'
-status: proposed
-date: '2026-11-17'
+status: accepted
+date: '2026-12-28'
 owner: 'Cho Yunsang'
-decision_makers: []
+decision_makers:
+  - 'Cho Yunsang'
 supersedes: []
 superseded_by: null
 ---
@@ -180,3 +181,4 @@ generator graphql {
   - [GraphQL Code Generator](https://the-guild.dev/graphql/codegen): the frontend type generation tool
 - 2026-11-17 — Cho Yunsang — Proposed this ADR as an after-the-fact record based on the existing PoC record and the current code.
 - 2026-12-28 — Cho Yunsang — Changed the number to 0012 and brought the figures, the permission and logging descriptions, and the code links up to date with main.
+- 2026-12-28 — Cho Yunsang — Accepted this ADR; the decision is already implemented in main.
