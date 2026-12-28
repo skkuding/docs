@@ -179,6 +179,5 @@ generator graphql {
   - [Apollo Server](https://www.apollographql.com/docs/apollo-server): the GraphQL server used by the admin app
   - [prisma-nestjs-graphql](https://github.com/unlight/prisma-nestjs-graphql): the generator that creates NestJS GraphQL types from Prisma models
   - [GraphQL Code Generator](https://the-guild.dev/graphql/codegen): the frontend type generation tool
-- 2026-11-17 — Cho Yunsang — Proposed this ADR as an after-the-fact record based on the existing PoC record and the current code.
-- 2026-12-28 — Cho Yunsang — Changed the number to 0012 and brought the figures, the permission and logging descriptions, and the code links up to date with main.
-- 2026-12-28 — Cho Yunsang — Accepted this ADR; the decision is already implemented in main.
+- 2022-10-02 — Jaemin Choi — Proposed GraphQL for the admin API through the PoC.
+- 2026-12-28 — Cho Yunsang — Wrote this ADR as an after-the-fact record of the decision, which is already implemented in main.
