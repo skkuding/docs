@@ -26,14 +26,13 @@ The client API published every judge request to one queue through one routing ke
 | Submission judging, test runs (run, user testcase), and rejudges | `judge.submission` | `client.q.judge.submission` | `iris` (20 replicas in production) |
 
 - **Message priority**: since [#2305](https://github.com/skkuding/codedang/pull/2305) (TAS-1165), the backend sets a priority on each message: 3 for submission judging, 2 for test runs, and 1 for rejudges. [Priority calculation](https://github.com/skkuding/codedang/blob/463722f215c0589fcbcc065558906f4ed366be70/apps/backend/libs/amqp/src/amqp.service.ts#L149-L169)
-- **Priority is not enabled on the deployed queue**: RabbitMQ applies message priority only to a queue declared with `x-max-priority`. The local setup script declares the submission queue with `x-max-priority: 3`, but the Kubernetes `Queue` resource for `client.q.judge.submission` declares no arguments. Based on the manifests, priority has no effect in stage and production. The live broker was not inspected. [Local script](https://github.com/skkuding/codedang/blob/f0a8c056511aad5ce7f894435d6f4d13ad11ff76/scripts/init-rabbitmq.ts#L39-L73), [Queue resource](https://github.com/skkuding/codedang/blob/f0a8c056511aad5ce7f894435d6f4d13ad11ff76/infra/k8s/rabbitmq/topology/base/topology-judging.yaml#L18-L32)
 - **Each worker handles one message at a time**: the Iris consumer uses a prefetch count of 1 and acks a message only after it is handled. [Consumer](https://github.com/skkuding/codedang/blob/f0a8c056511aad5ce7f894435d6f4d13ad11ff76/apps/iris/src/connector/rabbitmq/consumer.go#L55-L70)
 
-As a result, every request waited in the same first-in, first-out queue for the same workers. A burst of test runs, or a rejudge of many submissions, sat ahead of submissions that arrived after it.
+As a result, every request waited in the same queue for the same workers. A burst of test runs, or a rejudge of many submissions, sat ahead of submissions that arrived after it.
 
 ### Problem being solved (Unconfirmed)
 
-Submission judging, which students wait on during contests and assignments, could be delayed by test runs and rejudges that share its queue and workers. Message priority was meant to prevent this, but it was not enabled on the deployed queue. Even when enabled, priority only reorders waiting messages; it does not keep workers free for submissions once they have taken other work.
+Submission judging, which students wait on during contests and assignments, could be delayed by test runs and rejudges that share its queue and workers. Message priority only reorders waiting messages; it does not keep workers free for submissions once they have taken other work.
 
 ## Decision drivers
 
@@ -90,9 +89,7 @@ If a deployment leaves the new keys unset, or sets them equal to the submission 
 - **Positive**: Test runs and rejudges no longer wait ahead of submissions in the submission queue. The capacity for each workload is set by the replica count of its deployment.
 - **Negative**: The test and rejudge pools have one replica each, and each worker handles one message at a time. A large rejudge is processed one submission at a time, and if that pod stops, its workload waits until the pod is back.
 - **Negative**: There are three deployments, three queues, and three bindings to keep consistent across the backend configuration, the RabbitMQ topology, and the Iris manifests.
-- **Negative**: The backend still sets message priority, but no deployed queue enables it. The code suggests an ordering that does not happen.
-- **Negative**: Iris does not resume consuming when its queue is deleted and declared again, which can happen when a `Queue` resource is recreated. Its consumers stay idle without restarting (reproduced locally on 2026-11-23). This is tracked separately.
-- **Follow-up**: Decide whether to remove message priority or enable it on the queues. Size the test and rejudge pools from measured load. Alert on the depth and consumer count of each request queue.
+- **Follow-up**: Size the test and rejudge pools from measured load. Alert on the depth and consumer count of each request queue.
 
 ## Verification
 
