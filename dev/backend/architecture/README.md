@@ -57,6 +57,7 @@ Add each new ADR here in number order. Keep rejected and superseded records visi
 | [0009](./0009-adopt-mandeuldang-for-problem-authoring.md)       | Adopt Polygon-style Mandeuldang for problem authoring       | `proposed` |
 | [0010](./0010-distributed-iris-judging.md) | Distribute Iris judging with contention-aware testcase scheduling | `proposed` |
 | [0012](./0012-admin-graphql-client-rest.md) | Serve the Admin API with GraphQL and the Client API with REST | `accepted` |
+| [0013](./0013-sso-user-oauth-management.md) | UserOAuth management for SSO | `proposed` |
 
 ## References
 
