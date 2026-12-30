@@ -58,6 +58,7 @@ Add each new ADR here in number order. Keep rejected and superseded records visi
 | [0010](./0010-distributed-iris-judging.md) | Distribute Iris judging with contention-aware testcase scheduling | `proposed` |
 | [0012](./0012-admin-graphql-client-rest.md) | Serve the Admin API with GraphQL and the Client API with REST | `accepted` |
 | [0013](./0013-sso-user-oauth-management.md) | UserOAuth management for SSO | `proposed` |
+| [0014](./0014-version-policies-and-record-user-agreements.md) | Version policies and record user agreements | `proposed` |
 
 ## References
 
